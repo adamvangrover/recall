@@ -8,6 +8,11 @@ project: Total Recall System
 This document is the short-term working memory. It defines the current micro-goal and tracks progress.
 
 ## [ ] Current Objective
+- Establish a Read/Write Protocol for autonomous memory consolidation using MCP tools.
+
+## [x] Recently Completed
+- Added `update_memory_file` tool to the MCP registry for programmatic updates to neuro-symbolic memory files (`@current_context.md`, `@adr_log.md`, `@system_architecture.md`, `docs/memory/*`).
+- Defined "Memory Consolidation (Write Loop)" as a core invariant in `@system_architecture.md`.
 - Next phase of architecture iterations, ensuring external plugins or tools hook into the robust `.ans` layer.
 
 ## [x] Recently Completed

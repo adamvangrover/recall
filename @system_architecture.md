@@ -29,4 +29,5 @@ This document defines the symbolic foundation, immutable laws, tech stack, and d
 - **On-Device Processing**: All user data (snapshots, OCR text, embeddings) MUST be processed and stored locally on the user's machine. No personal data is sent to the cloud for AI processing.
 - **Seamless Integration**: The system must operate efficiently in the background, leveraging NPUs to avoid performance degradation.
 - **File System Memory**: Use the neuro-symbolic markdown memory system (`@` files and `docs/memory/`) for storing architecture states, active contexts, and decision histories.
+- **Memory Consolidation (Write Loop)**: The system/LLM MUST autonomously update `@current_context.md` (to reflect completed work) and `@adr_log.md` (to document architectural choices) after completing an objective, resolving a bug, or making architectural changes, using the provided MCP tooling.
 - **Interoperability**: The architecture must support translation from full binaries to natural language to accommodate user, reviewer, or agent token and state management needs.

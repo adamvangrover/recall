@@ -45,6 +45,20 @@ Expanded the memory layer by introducing specific ontologies, data layer abstrac
 - Further compartmentalizes architectural rules, requiring agents to traverse subdirectories for specific contexts.
 - Enables more precise injection of rules related to data storage format and token budgeting.
 
+## ADR-003: Autonomous Memory Consolidation and Read/Write Protocol
+
+**Date:** 2024-07-18
+
+**Context:**
+The modular neuro-symbolic memory structure (introduced in ADR-001) effectively segments context. However, relying purely on static markdown files assumes either human intervention or implicit behavior from the agent to keep states updated, leading to potential drift between code reality and architectural documentation.
+
+**Decision:**
+Implemented a formal Read/Write Protocol with explicit MCP tooling (`update_memory_file`). This tool allows the LLM to programmatically edit the core memory files (`@current_context.md`, `@adr_log.md`, `@system_architecture.md`, and `docs/memory/*`). We established the "Memory Consolidation (Write Loop)" as a core invariant, explicitly instructing the LLM to update its state and context files after significant changes or completed tasks.
+
+**Consequences:**
+- The LLM can now actively maintain its own context, updating the "active state" and logging decisions autonomously.
+- Tool exposure requires safety bounds to restrict file access purely to designated memory markdown files, preventing inadvertent modification of source code via the memory consolidation tool.
+
 ## ADR-003: Interactive UI and Strict Diátaxis Documentation
 
 **Date:** 2024-05-18
