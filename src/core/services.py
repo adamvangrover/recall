@@ -2,10 +2,12 @@ from src.memory.vector_store import VectorMemoryStore
 from src.memory.knowledge_graph import KnowledgeGraph
 from src.memory.context import ContextManager
 from src.memory.optimizer import MemoryOptimizer
+from src.memory.translator import DefaultNLTranslator
 
 # Instantiate the single, persistent stores for the application
 memory_store = VectorMemoryStore()
 knowledge_graph = KnowledgeGraph()
+nl_translator = DefaultNLTranslator()
 
 def add_memory(content: str) -> str:
     """
@@ -13,18 +15,27 @@ def add_memory(content: str) -> str:
     """
     return memory_store.add_memory(content)
 
-def search_memory(query: str) -> list[dict]:
+def search_memory(query: str, as_nl: bool = False) -> list[dict] | str:
     """
     Performs a semantic search for memories, returning contextually ranked results.
+    If as_nl is True, returns a natural language formatted string.
     """
     results = memory_store.search_memory(query, n_results=10) # Get more initially to rank
-    return ContextManager.rank_memories(results)
+    ranked_results = ContextManager.rank_memories(results)
 
-def list_memories() -> list[dict]:
+    if as_nl:
+        return nl_translator.translate_to_nl(ranked_results)
+    return ranked_results
+
+def list_memories(as_nl: bool = False) -> list[dict] | str:
     """
     Lists all memories.
+    If as_nl is True, returns a natural language formatted string.
     """
-    return memory_store.list_memories()
+    memories = memory_store.list_memories()
+    if as_nl:
+        return nl_translator.translate_to_nl(memories)
+    return memories
 
 def delete_memory(memory_id: str) -> bool:
     """
@@ -45,9 +56,10 @@ def get_memory_graph(memory_id: str) -> str:
     """
     return knowledge_graph.visualize(memory_id)
 
-def get_related_memories(memory_id: str) -> list[dict]:
+def get_related_memories(memory_id: str, as_nl: bool = False) -> list[dict] | str:
     """
     Gets memories related to the given memory ID.
+    If as_nl is True, returns a natural language formatted string.
     """
     related_nodes = knowledge_graph.get_related(memory_id)
     results = []
@@ -55,6 +67,9 @@ def get_related_memories(memory_id: str) -> list[dict]:
         mem = memory_store.get_memory(node["id"])
         if mem:
             results.append(mem)
+
+    if as_nl:
+        return nl_translator.translate_to_nl(results)
     return results
 
 def optimize_memory_storage(days_inactive: int = 30) -> dict:

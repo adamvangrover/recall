@@ -5,8 +5,9 @@ import datetime
 import zlib
 from src.core.embedding import EmbeddingService
 from src.memory.nlp_utils import NLPUtils
+from src.memory.interfaces import IRecallStorage
 
-class VectorMemoryStore:
+class VectorMemoryStore(IRecallStorage):
     def __init__(self, path="~/.recall_vectordb"):
         self._client = chromadb.PersistentClient(path=os.path.expanduser(path))
         self._collection = self._client.get_or_create_collection(name="memories")
